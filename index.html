@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme Rugby — Muscu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#111318;--card2:#1a1e27;--border:#2a2f3a;--text:#f0f2f6;--muted:#7a8099;--red:#ff6b63;--blue:#6ba8ff;--green:#5df59a;--yellow:#ffe06b;--orange:#ffaa6b;--purple:#c47fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:15px;line-height:1.6;padding-bottom:80px}
+
+/* HEADER */
+.hdr{padding:48px 40px 32px;background:linear-gradient(160deg,#111318 60%,#0f1520)}
+.hdr-tag{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.hdr h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(52px,8vw,88px);line-height:.95;margin-bottom:14px}
+.hdr h1 span{color:var(--red)}
+.hdr-sub{font-size:14px;color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11px;font-family:"DM Mono",monospace;padding:5px 12px;border-radius:20px;letter-spacing:.5px}
+.c-red{background:rgba(255,107,99,.1);border:1px solid rgba(255,107,99,.3);color:var(--red)}
+.c-blue{background:rgba(107,168,255,.1);border:1px solid rgba(107,168,255,.3);color:var(--blue)}
+.c-green{background:rgba(93,245,154,.1);border:1px solid rgba(93,245,154,.3);color:var(--green)}
+.c-orange{background:rgba(255,170,107,.1);border:1px solid rgba(255,170,107,.3);color:var(--orange)}
+.c-yellow{background:rgba(255,224,107,.1);border:1px solid rgba(255,224,107,.3);color:var(--yellow)}
+
+/* KINE BANNER */
+.kbanner{margin:0 40px;padding:16px 22px;background:rgba(107,168,255,.04);border:1px solid rgba(107,168,255,.2);border-left:3px solid var(--blue);border-radius:10px;display:flex;gap:14px;align-items:flex-start}
+.kbanner-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.kbanner-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:5px;font-family:"DM Mono",monospace}
+.kbanner p{font-size:13px;color:var(--muted);line-height:1.65}
+.kbanner strong{color:var(--text)}
+
+/* NAV */
+.nav{display:flex;overflow-x:auto;gap:4px;padding:20px 40px 0;border-bottom:1px solid var(--border);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-tab{flex-shrink:0;padding:10px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;font-family:"DM Sans",sans-serif;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;margin-bottom:-1px}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--text);border-bottom-color:var(--red)}
+
+/* CONTENT */
+.content{max-width:900px;margin:0 auto;padding:40px 40px 0}
+.section{display:none !important}
+.section.active{display:block !important}
+.sec-label{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sec-title{font-family:"Bebas Neue",sans-serif;font-size:48px;line-height:1;margin-bottom:10px}
+.sec-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:28px;max-width:620px}
+.divider{height:1px;background:var(--border);margin:36px 0}
+
+/* TODAY WIDGET */
+
+
+
+
+
+
+
+/* WEEK GRID */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px 0}
+.wd{border-radius:10px;padding:12px 6px;text-align:center;border:1px solid var(--border)}
+.wd-icon{font-size:16px;margin-bottom:4px}
+.wd-name{font-size:10px;font-family:"DM Mono",monospace;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.wd-content{font-size:11px;font-weight:600;line-height:1.3}
+.wd.muscu1{background:rgba(255,107,99,.05);border-color:rgba(255,107,99,.25)}.wd.muscu1 .wd-content{color:var(--red)}
+.wd.muscu2{background:rgba(107,168,255,.05);border-color:rgba(107,168,255,.25)}.wd.muscu2 .wd-content{color:var(--blue)}
+.wd.rugby{background:rgba(93,245,154,.05);border-color:rgba(93,245,154,.2)}.wd.rugby .wd-content{color:var(--green)}
+.wd.jambes{background:rgba(93,245,154,.05);border-color:rgba(93,245,154,.2)}.wd.jambes .wd-content{color:var(--green)}
+.wd.run{background:rgba(252,76,2,.05);border-color:rgba(252,76,2,.2)}.wd.run .wd-content{color:#FC4C02}
+.wd.rest{background:rgba(122,128,153,.05);border-color:rgba(122,128,153,.2)}.wd.rest .wd-content{color:var(--muted)}
+
+/* CONSEIL CARDS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.ccard{padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ccard-icon{font-size:24px;margin-bottom:10px}
+.ccard-title{font-size:14px;font-weight:600;margin-bottom:7px}
+.ccard p{font-size:13px;color:var(--muted);line-height:1.65}
+.ccard strong{color:var(--text)}
+
+/* EXERCISE CARDS */
+.exercises{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ex-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.ex-header{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;user-select:none}
+.ex-num{font-family:"Bebas Neue",sans-serif;font-size:26px;color:var(--border);line-height:1;min-width:32px}
+.ex-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ex-info{flex:1}
+.ex-name{font-size:15px;font-weight:600;margin-bottom:4px}
+.ex-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;font-family:"DM Mono",monospace;padding:2px 8px;border-radius:4px;letter-spacing:.5px}
+.t-pecs{background:rgba(255,107,99,.1);color:var(--red)}
+.t-dos{background:rgba(107,168,255,.1);color:var(--blue)}
+.t-bras{background:rgba(196,127,255,.1);color:var(--purple)}
+.t-epaule{background:rgba(255,224,107,.1);color:var(--yellow)}
+.t-rugby{background:rgba(93,245,154,.1);color:var(--green)}
+.t-new{background:rgba(93,245,154,.08);color:var(--green);border:1px solid rgba(93,245,154,.2)}
+.t-core{background:rgba(255,170,107,.1);color:var(--orange)}
+.ex-chev{color:var(--muted);font-size:18px;transition:transform .2s;flex-shrink:0}
+.ex-card.open .ex-chev{transform:rotate(180deg)}
+.ex-badge{font-size:9px;font-family:"DM Mono",monospace;padding:3px 8px;background:rgba(93,245,154,.12);color:var(--green);border-radius:4px;border:1px solid rgba(93,245,154,.25);letter-spacing:.5px}
+.ex-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.ex-card.open .ex-body{display:block}
+
+/* SETS */
+.sets-section{margin-top:16px}
+.sets-label{font-size:11px;font-family:"DM Mono",monospace;color:var(--muted);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;font-family:"DM Mono",monospace;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);letter-spacing:1px;text-transform:uppercase;background:var(--card2)}
+.tbl td{padding:10px 10px;border-bottom:1px solid rgba(42,47,58,.5);font-size:13px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.s-badge{font-family:"DM Mono",monospace;font-size:11px;font-weight:600;color:var(--muted)}
+.reps{font-weight:700;font-size:14px}
+.rest{font-family:"DM Mono",monospace;font-size:11px;color:var(--muted);background:var(--card2);padding:3px 8px;border-radius:4px}
+.wi{width:64px;background:var(--card2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:"DM Mono",monospace;font-size:14px;font-weight:600;padding:6px 8px;text-align:center;transition:border-color .2s}
+.wi:focus{outline:none;border-color:var(--blue)}
+.wu{font-size:12px;color:var(--muted);margin-left:4px;font-family:"DM Mono",monospace}
+
+/* NOTES */
+.tnotes{margin-top:13px;padding:13px 15px;background:rgba(107,168,255,.04);border:1px solid rgba(107,168,255,.15);border-left:3px solid var(--blue);border-radius:8px}
+.tnotes-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;font-family:"DM Mono",monospace}
+.tnotes ul{padding-left:16px}
+.tnotes li{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:2px}
+.tnotes li strong{color:var(--text)}
+.r-note{margin-top:9px;padding:9px 13px;background:rgba(93,245,154,.04);border-left:2px solid rgba(93,245,154,.3);border-radius:0 6px 6px 0;font-size:13px;color:var(--muted);line-height:1.6}
+.r-note strong{color:var(--green)}
+.k-note{margin-top:9px;padding:9px 13px;background:rgba(255,224,107,.04);border-left:2px solid rgba(255,224,107,.3);border-radius:0 6px 6px 0;font-size:13px;color:var(--muted);line-height:1.6}
+.k-note strong{color:var(--yellow)}
+
+/* ALTERNATIVE ACCORDEON */
+.alt-wrap{margin-top:13px}
+.alt-trigger{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:10px 14px;background:rgba(122,128,153,.07);border:1px solid var(--border);border-radius:8px;transition:background .2s}
+.alt-trigger:hover{background:rgba(122,128,153,.13)}
+.alt-trigger-icon{font-size:13px}
+.alt-trigger-label{font-size:11px;font-family:"DM Mono",monospace;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);flex:1}
+.alt-trigger-chev{font-size:14px;color:var(--muted);transition:transform .2s}
+.alt-wrap.open .alt-trigger-chev{transform:rotate(180deg)}
+.alt-body{display:none;margin-top:8px;padding:16px;background:var(--card2);border:1px solid var(--border);border-radius:8px}
+.alt-wrap.open .alt-body{display:block}
+.alt-body .sets-label{color:rgba(122,128,153,.6);font-size:10px}
+
+/* BLOC LABELS */
+.bloc{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:11px;font-family:"DM Mono",monospace;letter-spacing:1.2px;margin:16px 0 4px}
+.bloc::before,.bloc::after{content:"";flex:1;height:1px;background:var(--border)}
+.superset{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:11px;font-family:"DM Mono",monospace;letter-spacing:1px;color:var(--purple)}
+.superset::before,.superset::after{content:"";flex:1;height:1px;background:rgba(155,58,232,.3)}
+
+/* STRAVA */
+.strava-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;background:#FC4C02;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s;font-family:"DM Sans",sans-serif}
+.strava-btn:hover{background:#e04400}
+.strava-btn svg{width:20px;height:20px;fill:#fff}
+.s-connected{display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(252,76,2,.08);border:1px solid rgba(252,76,2,.25);border-radius:8px;max-width:480px;margin-bottom:24px}
+.s-name{font-weight:600;font-size:14px}
+.s-label{font-size:11px;color:#FC4C02;font-family:"DM Mono",monospace;letter-spacing:1px}
+.s-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.s-avatar-ph{width:40px;height:40px;border-radius:50%;background:rgba(252,76,2,.2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.btn-disc{margin-left:auto;padding:6px 12px;background:transparent;border:1px solid rgba(255,107,99,.3);color:var(--red);border-radius:6px;font-size:11px;cursor:pointer;font-family:"DM Mono",monospace;transition:all .2s}
+.cfg-form{display:flex;flex-direction:column;gap:12px;margin-top:16px;max-width:480px}
+.cfg-in{background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:"DM Mono",monospace;font-size:13px;padding:12px 14px;width:100%;transition:border-color .2s}
+.cfg-in:focus{outline:none;border-color:#FC4C02}
+.cfg-in::placeholder{color:var(--muted)}
+.cfg-lbl{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:"DM Mono",monospace}
+.run-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.run-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:border-color .2s}
+.run-card:hover{border-color:#FC4C02}
+.run-date{font-size:11px;color:var(--muted);font-family:"DM Mono",monospace;margin-bottom:6px}
+.run-name{font-size:15px;font-weight:600;margin-bottom:12px}
+.run-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.run-stat{text-align:center;padding:9px 4px;background:var(--card2);border-radius:8px}
+.run-val{font-family:"Bebas Neue",sans-serif;font-size:20px;color:#FC4C02;line-height:1}
+.run-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;font-family:"DM Mono",monospace}
+.run-hr{font-size:11px;color:var(--muted);margin-top:7px;display:flex;align-items:center;gap:5px}
+.run-type{display:inline-block;font-size:9px;padding:2px 8px;background:rgba(252,76,2,.1);color:#FC4C02;border-radius:4px;font-family:"DM Mono",monospace;letter-spacing:1px;margin-top:8px}
+.strava-link{color:#FC4C02;text-decoration:none;font-size:11px;font-family:"DM Mono",monospace}
+.strava-link:hover{text-decoration:underline}
+.sum-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.sum-card{padding:16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-align:center}
+.sum-val{font-family:"Bebas Neue",sans-serif;font-size:26px;color:#FC4C02;line-height:1}
+.sum-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-family:"DM Mono",monospace}
+.loading{text-align:center;padding:48px;color:var(--muted);font-family:"DM Mono",monospace;font-size:13px}
+.spin{display:inline-block;width:22px;height:22px;border:2px solid var(--border);border-top-color:#FC4C02;border-radius:50%;animation:spin .8s linear infinite;margin-bottom:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.sum-bar{grid-template-columns:repeat(2,1fr)}}
+
+/* PROGRESSION */
+.prog-tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.prog-tbl th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-family:"DM Mono",monospace;background:var(--card2)}
+.prog-tbl td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(42,47,58,.5)}
+.prog-tbl tr:last-child td{border-bottom:none}
+.p-up{color:var(--green);font-weight:600}
+.p-same{color:var(--muted)}
+
+/* SAVE */
+#toast{position:fixed;bottom:84px;right:24px;z-index:9999;background:#1c2028;border:1px solid rgba(93,245,154,.4);border-left:3px solid var(--green);color:var(--green);font-family:"DM Mono",monospace;font-size:12px;padding:11px 18px;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translateY(0)}
+.save-bar{position:sticky;bottom:0;z-index:99;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sbi{font-size:12px;color:var(--muted);font-family:"DM Mono",monospace}
+.sbi span{color:var(--green)}
+.btn-save{padding:9px 20px;background:rgba(93,245,154,.12);border:1px solid rgba(93,245,154,.3);color:var(--green);border-radius:6px;font-size:12px;font-family:"DM Mono",monospace;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.btn-save:hover{background:rgba(93,245,154,.2)}
+.btn-reset{padding:9px 16px;background:rgba(232,65,58,.08);border:1px solid rgba(232,65,58,.2);color:var(--red);border-radius:6px;font-size:12px;font-family:"DM Mono",monospace;cursor:pointer;transition:all .2s}
+.btn-reset:hover{background:rgba(232,65,58,.15)}
+@media(max-width:768px){.hdr,.kbanner{padding-left:20px;padding-right:20px}.kbanner{margin:0 20px}.nav{padding-left:20px;padding-right:20px}.content{padding:24px 20px 0}.save-bar{padding:10px 20px}}
+@media(max-width:600px){.save-bar .sbi{display:none}.week-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-tag">— Préparateur Physique × Kiné — Programme Personnalisé</div>
+  <h1>PROGRAMME<br><span>RUGBY</span></h1>
+  <p class="hdr-sub">Optimisé pour le poste de <strong>demi de mêlée</strong> — Pecs & Bras prioritaires, performance terrain conservée.</p>
+  <div class="chips">
+    <span class="chip c-red">🏉 Demi de mêlée</span>
+    <span class="chip c-blue">💪 3 séances muscu/sem</span>
+    <span class="chip c-green">⚡ Pecs & Bras prioritaires</span>
+    <span class="chip c-orange">🦵 Post syndrome essuie-glace</span>
+    <span class="chip c-yellow">⚠️ Épaule droite — vigilance</span>
+  </div>
+</div>
+
+<!-- KINE BANNER -->
+<div class="kbanner">
+  <div class="kbanner-icon">🩺</div>
+  <div>
+    <div class="kbanner-title">Note du kiné — Précautions actives</div>
+    <p><strong>Épaule droite :</strong> Warm-up coiffe obligatoire. OHP lourd remplacé par Landmine Press. Élévations latérales allégées.<br>
+    <strong>Genou post-ITB :</strong> Pas de leg extension isolé. Clamshell obligatoire chaque séance jambes. Running progressif.</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-tab active" onclick="nav('overview',this)">🗓 Vue d'ensemble</button>
+  <button class="nav-tab" onclick="nav('seance-a',this)">🔴 Séance A — Mardi</button>
+  <button class="nav-tab" onclick="nav('seance-b',this)">🔵 Séance B — Vendredi</button>
+  <button class="nav-tab" onclick="nav('seance-c',this)">🦵 Séance C — Jeudi</button>
+  <button class="nav-tab" onclick="nav('abdos',this)">🔥 Circuit Abdos</button>
+  <button class="nav-tab" id="tab-course" onclick="nav('course',this)">🏃 Course</button>
+  <button class="nav-tab" onclick="nav('progression',this)">📈 Progression</button>
+</nav>
+
+<div class="content">
+
+<!-- ═══ OVERVIEW ═══ -->
+<div class="section active" id="overview">
+  <button class="today-btn" id="today-btn">Aller à la séance →</button>
+  </div>
+  <div class="sec-label">Organisation hebdomadaire</div>
+  <div class="sec-title">SEMAINE TYPE</div>
+  <p class="sec-desc">5 jours actifs. Le jeudi : selon fatigue post-entraînement du mercredi, tu peux remplacer la séance jambes par une sortie course légère.</p>
+  <div class="week-grid">
+    <div class="wd run"><div class="wd-icon">🏃</div><div class="wd-name">Lun</div><div class="wd-content">COURSE</div></div>
+    <div class="wd muscu1"><div class="wd-icon">🔴</div><div class="wd-name">Mar</div><div class="wd-content">SÉANCE A<br>Pecs & Dos</div></div>
+    <div class="wd rugby"><div class="wd-icon">🏉</div><div class="wd-name">Mer</div><div class="wd-content">ENTRAÎ-<br>NEMENT</div></div>
+    <div class="wd jambes"><div class="wd-icon">🦵</div><div class="wd-name">Jeu</div><div class="wd-content">SÉANCE C<br>Jambes</div></div>
+    <div class="wd muscu2"><div class="wd-icon">🔵</div><div class="wd-name">Ven</div><div class="wd-content">SÉANCE B<br>Pecs & Bras</div></div>
+    <div class="wd rugby"><div class="wd-icon">🏉</div><div class="wd-name">Sam</div><div class="wd-content">MATCH /<br>SORTIE</div></div>
+    <div class="wd rest"><div class="wd-icon">🔄</div><div class="wd-name">Dim</div><div class="wd-content">RÉCUP</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sec-label">Philosophie</div>
+  <div class="sec-title" style="font-size:32px">POURQUOI CES CHOIX</div>
+  <div class="cgrid">
+    <div class="ccard"><div class="ccard-icon">🎯</div><div class="ccard-title">Deux axes pecs complémentaires</div><p><strong>Séance A :</strong> Développé incliné barre — pecs hauts, angle rugby.<br><strong>Séance B :</strong> Développé couché barre — force brute globale.<br>Les deux axes pour un développement complet des pectoraux.</p></div>
+    <div class="ccard"><div class="ccard-icon">🏉</div><div class="ccard-title">Spécificité demi de mêlée</div><p>La <strong>passe</strong> = triceps + deltoïde antérieur à vitesse max. Les <strong>plaquages</strong> = pecs explosifs + chaîne post. Chaque exercice est choisi pour son transfert terrain.</p></div>
+    <div class="ccard"><div class="ccard-icon">🩺</div><div class="ccard-title">Gestion épaule droite</div><p>OHP lourd remplacé par <strong>Landmine Press</strong> — trajectoire oblique, moins de compression sous-acromiale. <strong>Face pull obligatoire</strong> en fin de séance A.</p></div>
+    <div class="ccard"><div class="ccard-icon">⚡</div><div class="ccard-title">Pyramide inversée</div><p>S1 = charge max / peu de reps → S3 = charge réduite / plus de reps. Correspond au profil neuromusculaire rugby. <strong>Concentrique explosif</strong> sur tous les exercices principaux.</p></div>
+  </div>
+</div>
+
+<!-- ═══ SÉANCE A ═══ -->
+<div class="section" id="seance-a">
+  <div class="sec-label">Séance A — Mardi</div>
+  <div class="sec-title" style="color:var(--red)">PECS INCLINÉ & DOS</div>
+  <p class="sec-desc">Développé incliné barre comme exercice principal. Dos en maintien. Face pull obligatoire en fin. Durée : <strong>60–70 min</strong>.</p>
+  <div class="exercises">
+    
+    <div class="ex-card" id="ex-a1">
+      <div class="ex-header" onclick="toggleEx('ex-a1')">
+        <div class="ex-num">01</div>
+        <div class="ex-dot" style="background:var(--red)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Développé incliné barre</div>
+          <div class="ex-tags"><span class="tag t-pecs">PECS</span><span class="tag t-rugby">RUGBY</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide inversée — Repos 2'30 entre les séries</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">4–6 rep</span> <small style="color:var(--muted)">charge max</small></td><td><input class="wi" type="text" value="65"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">6–8 rep</span> <small style="color:var(--muted)">–10%</small></td><td><input class="wi" type="text" value="60"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span> <small style="color:var(--muted)">–10%</small></td><td><input class="wi" type="text" value="55"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Banc à 15–30° (pas plus — au-delà = épaules, pas pecs)</li><li>Rétraction scapulaire avant de débloquer la barre, jambes ancrées</li><li>Descente contrôlée 2–3s, barre touche le <strong>haut</strong> des pectoraux</li><li>Remontée <strong>explosive</strong> — tempo 2-0-X</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Reproduit l'angle de poussée des plaquages hauts et décrochages. Concentrique explosif = transfert direct terrain.</div>
+        
+        <div class="alt-wrap" id="alt-a1">
+          <div class="alt-trigger" onclick="toggleAlt('alt-a1')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Développé incliné haltères</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Même structure — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">4–6 rep</span></td><td><input class="wi" type="text" value="18"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">6–8 rep</span></td><td><input class="wi" type="text" value="16"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="14"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-a2">
+      <div class="ex-header" onclick="toggleEx('ex-a2')">
+        <div class="ex-num">02</div>
+        <div class="ex-dot" style="background:var(--red)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Écarté haltères plat</div>
+          <div class="ex-tags"><span class="tag t-pecs">PECS</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries classiques — Repos 1'30</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">12 rep</span></td><td><input class="wi" type="text" value="14"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">12 rep</span></td><td><input class="wi" type="text" value="14"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">12 rep</span></td><td><input class="wi" type="text" value="14"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Coudes légèrement fléchis (10–15°), <strong>ne jamais verrouiller</strong></li><li>Descente jusqu'à l'étirement profond des pecs — pas en dessous des épaules</li><li>Remontée en arc : &ldquo;embrasser un arbre&rdquo;</li><li>Contraction isométrique 1s en haut</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Safe épaule droite si charge modérée et amplitude contrôlée. Si tension antérieure → réduis l'amplitude immédiatement.</div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-a3">
+      <div class="ex-header" onclick="toggleEx('ex-a3')">
+        <div class="ex-num">03</div>
+        <div class="ex-dot" style="background:var(--purple)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Dips lestés — Focus pecs</div>
+          <div class="ex-tags"><span class="tag t-pecs">PECS</span><span class="tag t-bras">TRICEPS</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">6–8 rep</span></td><td><input class="wi" type="text" value="10"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">8–10 rep</span></td><td><input class="wi" type="text" value="5"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Buste penché en avant 30–45° pour cibler les pecs (corps vertical = triceps)</li><li>Coudes qui s'ouvrent légèrement vers l'extérieur</li><li>Descente jusqu'à bras parallèles au sol minimum</li><li>Ne pas verrouiller les coudes en haut</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Si douleur épaule droite → PDC uniquement les 2 premières semaines. Arrête au premier signal douloureux.</div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-a4">
+      <div class="ex-header" onclick="toggleEx('ex-a4')">
+        <div class="ex-num">04</div>
+        <div class="ex-dot" style="background:var(--blue)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Tractions pronation — Maintien dos</div>
+          <div class="ex-tags"><span class="tag t-dos">DOS</span><span class="tag t-rugby">RUGBY</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries — Repos 2' — Volume maintien</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">6–8 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">6–8 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">6–8 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Initiation par les omoplates (dépression scapulaire en premier)</li><li>Poitrine vers la barre, pas le menton</li><li>Descente complète et contrôlée</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Essentielle pour la stabilité en plaquage et la résistance aux contacts.</div>
+        
+        <div class="alt-wrap" id="alt-a4">
+          <div class="alt-trigger" onclick="toggleAlt('alt-a4')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Tirage vertical poulie haute</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Tirage pronation — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="46"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="43"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="40"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-a5">
+      <div class="ex-header" onclick="toggleEx('ex-a5')">
+        <div class="ex-num">05</div>
+        <div class="ex-dot" style="background:var(--yellow)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Face pull poulie ⚠️ OBLIGATOIRE</div>
+          <div class="ex-tags"><span class="tag t-epaule">ÉPAULE</span><span class="tag t-dos">DOS HAUT</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries légères — Repos 1' — Exercice de santé</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="15"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="15"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="15"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Poulie à hauteur des yeux, corde à 2 mains</li><li>Tirer vers le front, <strong>coudes hauts</strong> — rotation externe maximale en fin</li><li>Contraction 2s — charge légère, pas d'ego</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Non négociable. Rééquilibre la coiffe des rotateurs après le volume de poussée. Protège l'épaule droite sur la durée.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══ SÉANCE B ═══ -->
+<div class="section" id="seance-b">
+  <div class="sec-label">Séance B — Vendredi</div>
+  <div class="sec-title" style="color:var(--blue)">PECS COUCHÉ & BRAS</div>
+  <p class="sec-desc">Développé couché barre comme exercice principal. Bras biceps + triceps en superset. Oiseau assis en finisher épaule. Durée : <strong>60–70 min</strong>.</p>
+  <div class="exercises">
+    
+    <div class="ex-card" id="ex-b1">
+      <div class="ex-header" onclick="toggleEx('ex-b1')">
+        <div class="ex-num">01</div>
+        <div class="ex-dot" style="background:var(--blue)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Développé couché barre</div>
+          <div class="ex-tags"><span class="tag t-pecs">PECS</span><span class="tag t-rugby">RUGBY</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide inversée — Repos 2'30</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">4–6 rep</span> <small style="color:var(--muted)">charge max</small></td><td><input class="wi" type="text" value="70"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">6–8 rep</span> <small style="color:var(--muted)">–10%</small></td><td><input class="wi" type="text" value="65"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span> <small style="color:var(--muted)">–10%</small></td><td><input class="wi" type="text" value="60"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Pieds ancrés, fesses collées au banc, rétraction scapulaire</li><li>Prise légèrement plus large que les épaules, poignets neutres</li><li>Descente contrôlée 2–3s vers le <strong>bas</strong> des pecs (pas la gorge)</li><li>Remontée <strong>explosive</strong> — tempo 2-0-X</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Exercice roi pour la force pecs brute. Reproduit la poussée en plaquage et mêlée.</div>
+        
+        <div class="alt-wrap" id="alt-b1">
+          <div class="alt-trigger" onclick="toggleAlt('alt-b1')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Développé couché haltères</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Même structure — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">4–6 rep</span></td><td><input class="wi" type="text" value="30"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">6–8 rep</span></td><td><input class="wi" type="text" value="28"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="26"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-b2">
+      <div class="ex-header" onclick="toggleEx('ex-b2')">
+        <div class="ex-num">02</div>
+        <div class="ex-dot" style="background:var(--yellow)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Landmine Press — Remplace l'OHP</div>
+          <div class="ex-tags"><span class="tag t-epaule">ÉPAULE</span><span class="tag t-pecs">PECS HT</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">5–6 rep</span></td><td><input class="wi" type="text" value="30"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">7–8 rep</span></td><td><input class="wi" type="text" value="25"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">9–10 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Barre dans un coin ou support landmine</li><li>Debout en fente, saisir l'extrémité à 2 mains</li><li>Pousser en arc vers l'avant-haut — <strong>trajectoire naturelle</strong></li><li>Moins de compression articulaire qu'un OHP vertical</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Trajectoire oblique = moins de compression sous-acromiale. Idéal pendant la récup épaule droite.</div>
+        
+        <div class="alt-wrap" id="alt-b2">
+          <div class="alt-trigger" onclick="toggleAlt('alt-b2')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Développé haltères assis (si pas de landmine)</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Dos appuyé, coudes à 45° — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">5–6 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">7–8 rep</span></td><td><input class="wi" type="text" value="18"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">9–10 rep</span></td><td><input class="wi" type="text" value="16"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="superset">⚡ SUPERSET — Biceps × Triceps — 3 rounds complets</div>
+    
+    <div class="ex-card" id="ex-b3a">
+      <div class="ex-header" onclick="toggleEx('ex-b3a')">
+        <div class="ex-num"><span style="font-size:18px">03A</span></div>
+        <div class="ex-dot" style="background:var(--blue)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Curl barre droite</div>
+          <div class="ex-tags"><span class="tag t-bras">BICEPS</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Enchaîner directement avec B3B sans repos</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">6–8 rep</span></td><td><input class="wi" type="text" value="30"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">8–10 rep</span></td><td><input class="wi" type="text" value="27"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><input class="wi" type="text" value="24"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Coudes collés aux hanches, <strong>immobiles</strong> pendant tout le mouvement</li><li>Supination complète en fin de montée</li><li>Descente lente et contrôlée 3s — la descente fait grandir le biceps</li><li>Zéro élan du buste</li></ul></div>
+        
+        <div class="alt-wrap" id="alt-b3a">
+          <div class="alt-trigger" onclick="toggleAlt('alt-b3a')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Curl incliné haltères (ton exercice habituel)</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Banc incliné 45°, même logique superset</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">6–8 rep</span></td><td><input class="wi" type="text" value="12"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">8–10 rep</span></td><td><input class="wi" type="text" value="10"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><input class="wi" type="text" value="8"/><span class="wu">kg</span></td><td><span class="rest">→ B3B direct</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-b3b">
+      <div class="ex-header" onclick="toggleEx('ex-b3b')">
+        <div class="ex-num"><span style="font-size:18px">03B</span></div>
+        <div class="ex-dot" style="background:var(--blue)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Triceps pushdown corde (poulie haute)</div>
+          <div class="ex-tags"><span class="tag t-bras">TRICEPS</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">En superset avec B3A — Repos 2' après les 2 exercices</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">8–10 rep</span></td><td><input class="wi" type="text" value="25"/><span class="wu">kg</span></td><td><span class="rest">2' repos total</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">10–12 rep</span></td><td><input class="wi" type="text" value="22"/><span class="wu">kg</span></td><td><span class="rest">2' repos total</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">12–15 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Coudes fixes et collés au corps</li><li><strong>Écarter la corde en bas</strong> pour maximiser la contraction des 3 chefs</li><li>Contraction 1s en bas, remontée contrôlée</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Le triceps est le moteur principal de la passe de demi de mêlée. Force + vitesse = passes plus rapides et précises.</div>
+      </div>
+    </div>
+    <div class="superset" style="color:var(--muted)">— fin superset —</div>
+    
+    <div class="ex-card" id="ex-b4">
+      <div class="ex-header" onclick="toggleEx('ex-b4')">
+        <div class="ex-num">04</div>
+        <div class="ex-dot" style="background:var(--blue)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Skull Crusher barre EZ</div>
+          <div class="ex-tags"><span class="tag t-bras">TRICEPS LONG</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries — Repos 1'30</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">12 rep</span></td><td><input class="wi" type="text" value="17"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Allongé sur banc plat, barre EZ au-dessus du front</li><li>Descendre vers le front en pliant <strong>seulement les coudes</strong></li><li>Coudes fixes et pointés vers le plafond — immobiles</li><li>Extension complète sans verrouiller</li></ul></div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-b5">
+      <div class="ex-header" onclick="toggleEx('ex-b5')">
+        <div class="ex-num">05</div>
+        <div class="ex-dot" style="background:var(--yellow)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Oiseau assis haltères — Deltoïde postérieur</div>
+          <div class="ex-tags"><span class="tag t-dos">DOS HAUT</span><span class="tag t-epaule">ÉPAULE POST.</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries — Repos 1'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="10"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="10"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="10"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Assis, penché en avant, tête entre les genoux</li><li>Coudes ouverts à 90°, ne pas coller au corps</li><li>Monter jusqu'à hauteur épaules max, descente contrôlée</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Charge stable. Deltoïde postérieur essentiel pour l'équilibre de l'épaule.</div>
+        
+        <div class="alt-wrap" id="alt-b5">
+          <div class="alt-trigger" onclick="toggleAlt('alt-b5')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Élévations latérales haltères (⚠️ épaule droite allégée)</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Charges volontairement réduites — Repos 1'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="8"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="8"/><span class="wu">kg</span></td><td><span class="rest">1'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:var(--muted)">15 rep</span></td><td><input class="wi" type="text" value="8"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table><div style="margin-top:10px;font-size:12px;color:var(--muted);font-family:'DM Mono',monospace">⚠️ Coudes montés, poignets légèrement plus bas que les coudes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══ SÉANCE C ═══ -->
+<div class="section" id="seance-c">
+  <div class="sec-label">Séance C — Jeudi</div>
+  <div class="sec-title" style="color:var(--green)">JAMBES & EXPLOSIVITÉ</div>
+  <p class="sec-desc">Force + explosivité + prévention ITB intégrée. Durée : <strong>55–65 min</strong>. Peut être remplacée par sortie course légère si jambes très fatiguées post-entraînement mercredi.</p>
+  <div class="kbanner" style="margin:0 0 24px">
+    <div class="kbanner-icon">🩺</div>
+    <div><div class="kbanner-title">Genou post-ITB</div>
+    <p>Pas de leg extension isolé. Travail multi-articulaire avec contrôle excentrique. <strong>Douleur latérale genou = stop immédiat.</strong></p></div>
+  </div>
+  <div class="exercises">
+    <div class="bloc" style="color:var(--green)">💪 BLOC 1 — FORCE</div>
+    
+    <div class="ex-card" id="ex-c1">
+      <div class="ex-header" onclick="toggleEx('ex-c1')">
+        <div class="ex-num">01</div>
+        <div class="ex-dot" style="background:var(--green)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Squat barre</div>
+          <div class="ex-tags"><span class="tag t-rugby">RUGBY</span><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">QUADRI</span><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">FESSIERS</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide — Repos 2'30</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">4–5 rep</span></td><td><input class="wi" type="text" value="60"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">6–7 rep</span></td><td><input class="wi" type="text" value="55"/><span class="wu">kg</span></td><td><span class="rest">2'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="50"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Pieds largeur épaules, légèrement en canard (10–20°)</li><li>Descente en contrôle 3s, cuisse parallèle au sol minimum</li><li>Genoux dans l'axe des orteils — <strong>jamais en valgus</strong></li><li>Remontée explosive — pousse le sol vers le bas</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Base de l'explosivité en mêlée et accélération. Poussée verticale = départ de sprint.</div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Si douleur latérale genou → goblet squat haltère (charge devant = moins de contrainte ITB).</div>
+        
+        <div class="alt-wrap" id="alt-c1">
+          <div class="alt-trigger" onclick="toggleAlt('alt-c1')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Goblet squat haltère</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Haltère tenu devant la poitrine — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">6–8 rep</span></td><td><input class="wi" type="text" value="28"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">8–10 rep</span></td><td><input class="wi" type="text" value="24"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10–12 rep</span></td><td><input class="wi" type="text" value="20"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-c2">
+      <div class="ex-header" onclick="toggleEx('ex-c2')">
+        <div class="ex-num">02</div>
+        <div class="ex-dot" style="background:var(--green)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Romanian Deadlift (RDL)</div>
+          <div class="ex-tags"><span class="tag t-rugby">RUGBY</span><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">ISCHIO</span><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">FESSIERS</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">Pyramide — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ff6b63">5–6 rep</span></td><td><input class="wi" type="text" value="60"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">7–8 rep</span></td><td><input class="wi" type="text" value="55"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">8–10 rep</span></td><td><input class="wi" type="text" value="50"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Barre contre les cuisses, jambes quasi tendues (légère flexion genou)</li><li>Charnière aux hanches — <strong>ne pas fléchir le dos</strong>, fessiers en arrière</li><li>Descendre jusqu'à sentir l'étirement des ischio (mi-tibia max)</li><li>Remontée en contractant les fessiers, pas avec le dos</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Renforce la chaîne postérieure = propulsion en sprint + résistance aux plaquages bas. Les ischio sont les muscles les plus blessés au rugby.</div>
+      </div>
+    </div>
+    <div class="bloc" style="color:var(--yellow)">⚡ BLOC 2 — EXPLOSIVITÉ</div>
+    
+    <div class="ex-card" id="ex-c3">
+      <div class="ex-header" onclick="toggleEx('ex-c3')">
+        <div class="ex-num">03</div>
+        <div class="ex-dot" style="background:var(--yellow)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Box Jump</div>
+          <div class="ex-tags"><span class="tag t-rugby">RUGBY</span><span class="tag" style="background:rgba(255,224,107,.1);color:var(--yellow)">EXPLOSIVITÉ</span><span class="tag t-new">✦ NOUVEAU</span></div>
+        </div>
+        <span class="ex-badge">NEW</span>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">4 séries × 5 sauts — Repos 2' complet — Qualité max</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:var(--yellow)">5 sauts</span></td><td><input class="wi" type="text" value="50"/><span class="wu">cm</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:var(--yellow)">5 sauts</span></td><td><input class="wi" type="text" value="50"/><span class="wu">cm</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:var(--yellow)">5 sauts</span></td><td><input class="wi" type="text" value="60"/><span class="wu">cm</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S4</span></td><td><span class="reps" style="color:var(--yellow)">5 sauts</span></td><td><input class="wi" type="text" value="60"/><span class="wu">cm</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Triple extension (cheville, genou, hanche) à chaque saut</li><li><strong>Réception silencieuse</strong> — si bruit = réduire la hauteur</li><li>Descendre de la boîte calmement, ne pas sauter en arrière</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Puissance de saut = explosivité en touche + départ de sprint. Clé pour la vitesse de sortie de mêlée.</div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Si douleur latérale → squat jump au sol, même logique, moins de contrainte.</div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-c4">
+      <div class="ex-header" onclick="toggleEx('ex-c4')">
+        <div class="ex-num">04</div>
+        <div class="ex-dot" style="background:var(--yellow)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Bulgarian Split Squat</div>
+          <div class="ex-tags"><span class="tag t-rugby">RUGBY</span><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">UNILAT.</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries × chaque jambe — Repos 1'30 entre jambes</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffaa6b">8 rep/jambe</span></td><td><input class="wi" type="text" value="12"/><span class="wu">kg×2</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffaa6b">8 rep/jambe</span></td><td><input class="wi" type="text" value="14"/><span class="wu">kg×2</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10 rep/jambe</span></td><td><input class="wi" type="text" value="12"/><span class="wu">kg×2</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Pied arrière sur banc (30–40cm), pied avant <strong>loin devant</strong></li><li>Descente verticale — genou avant ne dépasse pas trop les orteils</li><li>Pousser sur le talon avant à la remontée</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Travail unilatéral = équilibre musculaire gauche/droite. Le demi de mêlée tourne souvent d'un côté — cet exercice corrige les asymétries.</div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Recommandé post-ITB. Commence PDC ou très léger les 2 premières semaines.</div>
+      </div>
+    </div>
+    <div class="bloc" style="color:var(--purple)">🩺 BLOC 3 — PRÉVENTION</div>
+    
+    <div class="ex-card" id="ex-c5">
+      <div class="ex-header" onclick="toggleEx('ex-c5')">
+        <div class="ex-num">05</div>
+        <div class="ex-dot" style="background:var(--purple)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Nordic Curl (ou leg curl couché)</div>
+          <div class="ex-tags"><span class="tag" style="background:rgba(196,127,255,.1);color:var(--purple)">ISCHIO</span><span class="tag t-rugby">PRÉVENTION</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries — Repos 2' — Excentrique = le bénéfice</div>
+        <table class="tbl"><thead><tr><th>Série</th><th>Reps</th><th>Charge</th><th>Repos</th></tr></thead><tbody>
+        <tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">5–6 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">2'</span></td></tr>
+        <tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">5–6 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">2'</span></td></tr>
+        <tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">5–6 rep</span></td><td><span style="font-size:13px;color:var(--muted)">PDC</span></td><td><span class="rest">—</span></td></tr>
+        </tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Genoux au sol, chevilles bloquées sous un banc ou par un partenaire</li><li>Tomber vers l'avant le plus lentement possible — <strong>4–5 secondes</strong></li><li>Se rattraper avec les mains, remonter en poussant</li><li>La descente contrôlée = 90% du bénéfice</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Meilleur exercice pour prévenir les claquages ischio. Après un ITB, les ischio sont souvent inhibés — cet exercice les réactive.</div>
+        
+        <div class="alt-wrap" id="alt-c5">
+          <div class="alt-trigger" onclick="toggleAlt('alt-c5')">
+            <span class="alt-trigger-icon">🔁</span>
+            <span class="alt-trigger-label">Alternative — Leg curl couché machine (si pas de partenaire)</span>
+            <span class="alt-trigger-chev">▾</span>
+          </div>
+          <div class="alt-body">
+<div class="sets-label">Machine leg curl — Repos 2'</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="30"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="25"/><span class="wu">kg</span></td><td><span class="rest">2'</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="25"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-c6">
+      <div class="ex-header" onclick="toggleEx('ex-c6')">
+        <div class="ex-num">06</div>
+        <div class="ex-dot" style="background:var(--purple)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Hip Thrust barre</div>
+          <div class="ex-tags"><span class="tag" style="background:rgba(93,245,154,.1);color:var(--green)">FESSIERS</span><span class="tag t-rugby">SPRINT</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries — Repos 1'30</div><table class="tbl"><thead><tr><th>Série</th><th>Reps cibles</th><th>Charge</th><th>Repos</th></tr></thead><tbody><tr><td><span class="s-badge">S1</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="60"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S2</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="70"/><span class="wu">kg</span></td><td><span class="rest">1'30</span></td></tr><tr><td><span class="s-badge">S3</span></td><td><span class="reps" style="color:#ffe06b">10 rep</span></td><td><input class="wi" type="text" value="80"/><span class="wu">kg</span></td><td><span class="rest">—</span></td></tr></tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Dos sur le banc (omoplates sur le bord), pieds à plat</li><li>Hanches jusqu'à alignement genou-hanche-épaule</li><li><strong>Contraction fessiers 1–2s en haut</strong>, menton rentré</li><li>Descente contrôlée sans toucher le sol entre les reps</li></ul></div>
+        <div class="r-note"><strong>🏉 Rugby :</strong> Fessiers = moteur principal du sprint. Hip thrust fort = départ de sprint explosif, propulsion en accélération courte.</div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Zéro cisaillement genou. Excellent post-ITB.</div>
+      </div>
+    </div>
+    
+    <div class="ex-card" id="ex-c7">
+      <div class="ex-header" onclick="toggleEx('ex-c7')">
+        <div class="ex-num">07</div>
+        <div class="ex-dot" style="background:var(--purple)"></div>
+        <div class="ex-info">
+          <div class="ex-name">Clamshell + Élév. latérale ⚠️ OBLIGATOIRE</div>
+          <div class="ex-tags"><span class="tag" style="background:rgba(196,127,255,.1);color:var(--purple)">MOYEN FESSIER</span><span class="tag t-rugby">PRÉVENTION ITB</span></div>
+        </div>
+        
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+
+        <div class="sets-section"><div class="sets-label">3 séries × chaque côté — Élastique léger — Enchaîné</div>
+        <table class="tbl"><thead><tr><th>Exercice</th><th>Reps</th><th>Note</th></tr></thead><tbody>
+        <tr><td><strong>Clamshell</strong></td><td><span class="reps" style="color:var(--muted)">20 rep/côté</span></td><td><span class="rest">→ direct</span></td></tr>
+        <tr><td><strong>Élév. latérale jambe</strong></td><td><span class="reps" style="color:var(--muted)">15 rep/côté</span></td><td><span class="rest">30s repos</span></td></tr>
+        </tbody></table></div>
+        <div class="tnotes"><div class="tnotes-title">📌 Technique</div><ul><li>Allongé sur le côté, genoux fléchis à 90°</li><li>Ouvrir le genou supérieur — rotation externe de hanche</li><li>Ne pas laisser le bassin basculer en arrière</li><li>Contraction 1s en haut, descente contrôlée</li></ul></div>
+        <div class="k-note"><strong>🩺 Kiné :</strong> Obligatoire. Moyen fessier faible = cause n°1 du syndrome essuie-glace. Renforcer = prévenir la récidive.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══ ABDOS ═══ -->
+<div class="section" id="abdos">
+  <div class="sec-label">Finisher — Après chaque séance</div>
+  <div class="sec-title" style="color:var(--orange)">CIRCUIT ABDOS</div>
+  <p class="sec-desc">Zéro matériel. 5 exercices enchaînés sans repos. <strong>1 round ≈ 3 min actif.</strong> Repos 30s, 2e round optionnel.</p>
+  <div class="exercises">
+    <div class="ex-card open" id="ex-abs">
+      <div class="ex-header" onclick="toggleEx('ex-abs')">
+        <div class="ex-dot" style="background:var(--orange);margin-left:16px"></div>
+        <div class="ex-info" style="margin-left:8px"><div class="ex-name">Circuit complet — 5 exercices / ~5 min / Sans matériel</div><div class="ex-tags"><span class="tag t-core">CORE</span><span class="tag t-rugby">RUGBY</span></div></div>
+        <div class="ex-chev">▾</div>
+      </div>
+      <div class="ex-body">
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+          <div style="display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:8px;border-left:3px solid var(--orange)"><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:rgba(255,170,107,.3);line-height:1;min-width:22px">1</div><div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Crunch bicycle <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);background:rgba(255,170,107,.1);padding:2px 8px;border-radius:4px">30s</span></div><div style="font-size:13px;color:var(--muted);line-height:1.6">Alterner coude droit → genou gauche. Rotation du <strong style="color:var(--text)">buste</strong>, pas juste des coudes.</div></div></div>
+          <div style="display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:8px;border-left:3px solid var(--orange)"><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:rgba(255,170,107,.3);line-height:1;min-width:22px">2</div><div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Hollow body hold <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);background:rgba(255,170,107,.1);padding:2px 8px;border-radius:4px">20s</span></div><div style="font-size:13px;color:var(--muted);line-height:1.6">Bras tendus derrière la tête, jambes à 30–45°. <strong style="color:var(--text)">Bas du dos plaqué au sol</strong> en permanence.</div></div></div>
+          <div style="display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:8px;border-left:3px solid var(--orange)"><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:rgba(255,170,107,.3);line-height:1;min-width:22px">3</div><div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Mountain climbers <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);background:rgba(255,170,107,.1);padding:2px 8px;border-radius:4px">30s</span></div><div style="font-size:13px;color:var(--muted);line-height:1.6">Position de pompe. Genoux vers la poitrine alternativement. <strong style="color:var(--text)">Hanches basses et stables.</strong></div></div></div>
+          <div style="display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:8px;border-left:3px solid var(--orange)"><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:rgba(255,170,107,.3);line-height:1;min-width:22px">4</div><div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Dead bug <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);background:rgba(255,170,107,.1);padding:2px 8px;border-radius:4px">10 rep/côté</span></div><div style="font-size:13px;color:var(--muted);line-height:1.6">Tendre bras droit + jambe gauche simultanément. <strong style="color:var(--text)">Dos collé au sol</strong> = critère absolu.</div></div></div>
+          <div style="display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:8px;border-left:3px solid var(--green)"><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:rgba(93,245,154,.25);line-height:1;min-width:22px">5</div><div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Gainage planche avant-bras <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--green);background:rgba(93,245,154,.1);padding:2px 8px;border-radius:4px">40s</span></div><div style="font-size:13px;color:var(--muted);line-height:1.6">Corps droit, fessiers + abdos contractés, coudes poussés dans le sol. <strong style="color:var(--text)">Fin du round.</strong></div></div></div>
+        </div>
+        <div style="display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-top:18px">
+          <div style="flex:3;padding:9px 4px;text-align:center;background:rgba(255,170,107,.07);border-right:1px solid var(--border)"><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange)">0:00</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Bicycle<br><strong style="color:var(--orange)">30s</strong></div></div>
+          <div style="flex:2;padding:9px 4px;text-align:center;border-right:1px solid var(--border)"><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange)">0:30</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Hollow<br><strong style="color:var(--orange)">20s</strong></div></div>
+          <div style="flex:3;padding:9px 4px;text-align:center;background:rgba(255,170,107,.07);border-right:1px solid var(--border)"><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange)">0:50</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Mountain<br><strong style="color:var(--orange)">30s</strong></div></div>
+          <div style="flex:5;padding:9px 4px;text-align:center;border-right:1px solid var(--border)"><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange)">1:20</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Dead bug<br><strong style="color:var(--orange)">~60s</strong></div></div>
+          <div style="flex:4;padding:9px 4px;text-align:center;background:rgba(93,245,154,.05)"><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--green)">2:20</div><div style="font-size:10px;color:var(--muted);margin-top:2px">Planche<br><strong style="color:var(--green)">40s</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══ COURSE ═══ -->
+<div class="section" id="course">
+  <div class="sec-label">Lundi & Samedi</div>
+  <div class="sec-title" style="color:#FC4C02">COURSE À PIED</div>
+  <p class="sec-desc">Connecte ton compte Strava pour visualiser tes activités de course ici.</p>
+  <div id="s-setup" style="display:none">
+    <div class="ccard" style="border-left:3px solid #FC4C02;margin-bottom:20px;max-width:540px"><div class="ccard-icon">⚙️</div><div class="ccard-title">Configuration — À faire une seule fois</div><p>Crée une app sur <a href="https://www.strava.com/settings/api" target="_blank" style="color:#FC4C02">strava.com/settings/api</a>, puis entre tes clés ici.</p></div>
+    <div class="cfg-form">
+      <div><div class="cfg-lbl">Client ID</div><input class="cfg-in" id="s-cid" type="text" placeholder="ex: 123456"/></div>
+      <div><div class="cfg-lbl">Client Secret</div><input class="cfg-in" id="s-csec" type="password" placeholder="ex: abc123..."/></div>
+      <div style="padding:11px 13px;background:rgba(107,168,255,.06);border:1px solid rgba(107,168,255,.2);border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6">💡 <strong style="color:var(--text)">Authorization Callback Domain</strong> : <code style="color:var(--blue);font-family:'DM Mono',monospace" id="s-domain">—</code></div>
+      <button class="strava-btn" onclick="saveStravaCfg()" style="width:fit-content"><svg viewBox="0 0 24 24"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>Sauvegarder & Connecter</button>
+    </div>
+  </div>
+  <div id="s-connect" style="display:none">
+    <div class="ccard" style="border-left:3px solid #FC4C02;margin-bottom:20px;max-width:520px"><div class="ccard-icon">🔗</div><div class="ccard-title">Connecte ton compte Strava</div><p>Clique pour autoriser. Tu seras redirigé puis ramené automatiquement.</p></div>
+    <a id="s-authlink" href="#" class="strava-btn"><svg viewBox="0 0 24 24"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>Se connecter avec Strava</a>
+    <div style="margin-top:12px"><button onclick="resetStravaCfg()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Mono',monospace">↺ Changer les clés</button></div>
+  </div>
+  <div id="s-connected" style="display:none">
+    <div class="s-connected"><div class="s-avatar-ph" id="s-avatar">🏃</div><div><div class="s-label">CONNECTÉ</div><div class="s-name" id="s-name">—</div></div><button class="btn-disc" onclick="discStrava()">Déconnecter</button></div>
+    <div class="sum-bar" id="s-sumbar" style="display:none">
+      <div class="sum-card"><div class="sum-val" id="sum-n">—</div><div class="sum-lbl">Sorties (30j)</div></div>
+      <div class="sum-card"><div class="sum-val" id="sum-d">—</div><div class="sum-lbl">km total</div></div>
+      <div class="sum-card"><div class="sum-val" id="sum-t">—</div><div class="sum-lbl">Heures</div></div>
+      <div class="sum-card"><div class="sum-val" id="sum-e">—</div><div class="sum-lbl">D+ (m)</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <select id="s-filter" onchange="renderRuns()" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer"><option value="Run">Course à pied</option><option value="all">Toutes les activités</option></select>
+      <button onclick="fetchActs()" style="background:rgba(252,76,2,.1);border:1px solid rgba(252,76,2,.25);color:#FC4C02;padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Mono',monospace">↻ Actualiser</button>
+    </div>
+    <div id="s-runs"><div class="loading"><div class="spin"></div><br>Chargement…</div></div>
+  </div>
+</div>
+<!-- ═══ PROGRESSION ═══ -->
+<div class="section" id="progression">
+  <div class="sec-label">Planification 8 semaines</div>
+  <div class="sec-title">PROGRESSION</div>
+  <p class="sec-desc">Augmente uniquement si tu complètes le haut de la fourchette sur toutes les séries avec une technique propre.</p>
+  <table class="prog-tbl">
+    <thead><tr><th>Exercice</th><th>Sem. 1–2</th><th>Sem. 3–4</th><th>Sem. 5–6</th><th>Sem. 7–8</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dév. incliné barre</strong></td><td>65/60/55kg</td><td class="p-up">+2.5kg S1</td><td class="p-up">+2.5kg S1+S2</td><td class="p-up">Test 70kg</td></tr>
+      <tr><td><strong>Écarté haltères</strong></td><td>14kg — technique</td><td class="p-same">14kg</td><td class="p-up">+2kg si OK</td><td class="p-up">+2kg</td></tr>
+      <tr><td><strong>Dips lestés</strong></td><td>PDC sem. 1–2</td><td class="p-up">+5kg S1</td><td class="p-up">+5kg S1+S2</td><td class="p-up">+10kg S1</td></tr>
+      <tr><td><strong>Dév. couché barre</strong></td><td>70/65/60kg</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td></tr>
+      <tr><td><strong>Landmine Press</strong></td><td>30/25/20kg</td><td class="p-same">Même charge</td><td class="p-up">+2.5kg si épaule OK</td><td class="p-up">Éval. retour OHP</td></tr>
+      <tr><td><strong>Curl barre</strong></td><td>30/27/24kg</td><td class="p-up">+2.5kg S1</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td></tr>
+      <tr><td><strong>Triceps pushdown</strong></td><td>25/22/20kg</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td></tr>
+      <tr><td><strong>Skull Crusher</strong></td><td>20kg — technique</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td><td class="p-up">+2.5kg</td></tr>
+      <tr><td><strong>Squat barre</strong></td><td>60/55/50kg</td><td class="p-up">+5kg</td><td class="p-up">+5kg</td><td class="p-up">+5kg</td></tr>
+      <tr><td><strong>RDL</strong></td><td>60/55/50kg</td><td class="p-up">+5kg</td><td class="p-up">+5kg</td><td class="p-up">+5kg</td></tr>
+      <tr><td><strong>Face pull / Oiseau</strong></td><td colspan="4" class="p-same" style="text-align:center">Charge stable — priorité qualité d'exécution</td></tr>
+    </tbody>
+  </table>
+  <div class="cgrid" style="margin-top:28px">
+    <div class="ccard"><div class="ccard-icon">📏</div><div class="ccard-title">Règle du "+1"</div><p>Augmente la charge <strong>uniquement</strong> si toutes les séries sont complétées dans le haut de la fourchette, avec une technique propre. Une seule rep ratée = même charge la semaine suivante.</p></div>
+    <div class="ccard"><div class="ccard-icon">🩺</div><div class="ccard-title">Critère épaule — absolu</div><p>Douleur >3/10 à l'épaule droite = <strong>stop immédiat, passe à l'alternative.</strong> Si symptômes >2 semaines → consulte un kiné.</p></div>
+  </div>
+</div>
+</div><!-- /content -->
+<script>
+// ── NAV ──
+function nav(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'course') initStrava();
+}
+function toggleEx(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleAlt(id) { document.getElementById(id).classList.toggle('open'); }
+
+// ── SAVE ──
+const SK = 'rugby_v4';
+function saveAll() {
+  const d = {};
+  document.querySelectorAll('.wi').forEach((inp,i) => { d['w'+i] = inp.value; });
+  localStorage.setItem(SK, JSON.stringify(d));
+  const t = document.getElementById('toast');
+  t.classList.add('on');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('on'), 2000);
+}
+function loadAll() {
+  const raw = localStorage.getItem(SK);
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    document.querySelectorAll('.wi').forEach((inp,i) => { if (d['w'+i]!==undefined) inp.value=d['w'+i]; });
+  } catch(e){}
+}
+function resetAll() {
+  if (!confirm('Remettre toutes les charges aux valeurs par défaut ?')) return;
+  localStorage.removeItem(SK);
+  location.reload();
+}
+
+// ── STRAVA ──
+function getCbUrl() { return window.location.href.replace(/\/[^\/]*$/,'') + '/strava-callback.html'; }
+function getAuthUrl(id) { return `https://www.strava.com/oauth/authorize?client_id=${id}&redirect_uri=${encodeURIComponent(getCbUrl())}&response_type=code&scope=read,activity:read_all`; }
+function saveStravaCfg() {
+  const id = document.getElementById('s-cid').value.trim();
+  const sec = document.getElementById('s-csec').value.trim();
+  if (!id||!sec) { alert('Remplis les deux champs.'); return; }
+  localStorage.setItem('strava_client_id',id); localStorage.setItem('strava_client_secret',sec);
+  initStrava();
+}
+function resetStravaCfg() { localStorage.removeItem('strava_client_id'); initStrava(); }
+function discStrava() {
+  if (!confirm('Déconnecter ?')) return;
+  ['strava_access_token','strava_refresh_token','strava_expires_at','strava_athlete','strava_activities','strava_client_id','strava_client_secret'].forEach(k => localStorage.removeItem(k));
+  initStrava();
+}
+async function getToken() {
+  const exp = parseInt(localStorage.getItem('strava_expires_at')||'0');
+  if (Math.floor(Date.now()/1000) < exp-300) return localStorage.getItem('strava_access_token');
+  const r = await fetch('https://www.strava.com/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_id:localStorage.getItem('strava_client_id'),client_secret:localStorage.getItem('strava_client_secret'),refresh_token:localStorage.getItem('strava_refresh_token'),grant_type:'refresh_token'})});
+  if (!r.ok) return null;
+  const d = await r.json();
+  localStorage.setItem('strava_access_token',d.access_token); localStorage.setItem('strava_refresh_token',d.refresh_token); localStorage.setItem('strava_expires_at',d.expires_at);
+  return d.access_token;
+}
+async function fetchActs() {
+  document.getElementById('s-runs').innerHTML='<div class="loading"><div class="spin"></div><br>Chargement…</div>';
+  try {
+    const tok = await getToken();
+    if (!tok) throw new Error('Token invalide — reconnecte-toi.');
+    const after = Math.floor((Date.now()-60*24*3600*1000)/1000);
+    const res = await fetch(`https://www.strava.com/api/v3/athlete/activities?per_page=30&after=${after}`,{headers:{'Authorization':'Bearer '+tok}});
+    if (!res.ok) throw new Error('Erreur API '+res.status);
+    const acts = await res.json();
+    localStorage.setItem('strava_activities',JSON.stringify(acts));
+    renderRuns(acts); updateSum(acts);
+    document.getElementById('s-sumbar').style.display='grid';
+  } catch(err) {
+    document.getElementById('s-runs').innerHTML=`<div style="text-align:center;padding:40px;color:var(--red)">${err.message}</div>`;
+  }
+}
+function fmtP(s){if(!s)return'—';const k=1000/s;return`${Math.floor(k/60)}'${Math.round(k%60).toString().padStart(2,'0')}"`;}
+function fmtT(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h>0?`${h}h${String(m).padStart(2,'0')}`:`${m}min`;}
+function fmtD(s){return new Date(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});}
+function renderRuns(acts) {
+  if (!acts) { const r=localStorage.getItem('strava_activities'); acts=r?JSON.parse(r):[]; }
+  const f = document.getElementById('s-filter').value;
+  const fl = f==='all'?acts:acts.filter(a=>a.type===f||a.sport_type===f);
+  if (!fl.length) { document.getElementById('s-runs').innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Aucune activité sur 60 jours.</div>'; return; }
+  document.getElementById('s-runs').innerHTML = `<div class="run-grid">${fl.map(a=>`<div class="run-card"><div class="run-date">${fmtD(a.start_date_local)}</div><div class="run-name">${a.name}</div><div class="run-stats"><div class="run-stat"><div class="run-val">${(a.distance/1000).toFixed(1)}</div><div class="run-lbl">km</div></div><div class="run-stat"><div class="run-val">${fmtT(a.moving_time)}</div><div class="run-lbl">Durée</div></div><div class="run-stat"><div class="run-val" style="font-size:15px">${fmtP(a.average_speed)}</div><div class="run-lbl">/km</div></div></div>${a.total_elevation_gain?`<div class="run-hr">⛰ ${a.total_elevation_gain}m D+</div>`:''} ${a.average_heartrate?`<div class="run-hr">♥ ${Math.round(a.average_heartrate)} bpm</div>`:''}<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px"><span class="run-type">${a.sport_type||a.type}</span><a class="strava-link" href="https://www.strava.com/activities/${a.id}" target="_blank">Voir →</a></div></div>`).join('')}</div>`;
+}
+function updateSum(acts) {
+  const r=acts.filter(a=>a.type==='Run'||a.sport_type==='Run');
+  document.getElementById('sum-n').textContent=r.length;
+  document.getElementById('sum-d').textContent=(r.reduce((s,a)=>s+a.distance,0)/1000).toFixed(0);
+  document.getElementById('sum-t').textContent=(r.reduce((s,a)=>s+a.moving_time,0)/3600).toFixed(1);
+  document.getElementById('sum-e').textContent=Math.round(r.reduce((s,a)=>s+(a.total_elevation_gain||0),0));
+}
+function initStrava() {
+  const setup=document.getElementById('s-setup'),connect=document.getElementById('s-connect'),connected=document.getElementById('s-connected');
+  const cid=localStorage.getItem('strava_client_id'),tok=localStorage.getItem('strava_access_token');
+  const el=document.getElementById('s-domain'); if(el) el.textContent=window.location.hostname||'—';
+  if (!cid) { setup.style.display='block'; connect.style.display='none'; connected.style.display='none'; }
+  else if (!tok) { setup.style.display='none'; connect.style.display='block'; connected.style.display='none'; document.getElementById('s-authlink').href=getAuthUrl(cid); }
+  else {
+    setup.style.display='none'; connect.style.display='none'; connected.style.display='block';
+    const ath=JSON.parse(localStorage.getItem('strava_athlete')||'null');
+    if (ath) { document.getElementById('s-name').textContent=ath.firstname+' '+ath.lastname; if(ath.profile_medium) document.getElementById('s-avatar').innerHTML=`<img class="s-avatar" src="${ath.profile_medium}"/>`; }
+    const cached=localStorage.getItem('strava_activities');
+    if (cached) { const a=JSON.parse(cached); renderRuns(a); updateSum(a); document.getElementById('s-sumbar').style.display='grid'; }
+    else fetchActs();
+  }
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  loadAll();
+  document.querySelectorAll('.wi').forEach(inp => { inp.addEventListener('change',saveAll); inp.addEventListener('blur',saveAll); });
+  if (window.location.hash === '#course') {
+    const t = document.getElementById('tab-course');
+    if (t) nav('course',t);
+    history.replaceState(null,'',window.location.pathname);
+  }
+});
+</script>
+
+<div id="toast">✓ Charges sauvegardées</div>
+<div class="save-bar">
+  <div class="sbi">Sauvegarde <span>automatique</span> — stocké localement dans ton navigateur</div>
+  <div style="display:flex;gap:10px">
+    <button class="btn-save" onclick="saveAll()">💾 Sauvegarder</button>
+    <button class="btn-reset" onclick="resetAll()">↺ Réinitialiser</button>
+  </div>
+</div>
+</body>
+</html>
